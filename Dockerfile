@@ -24,27 +24,36 @@ FROM nginx:latest
 WORKDIR /app
 
 # 复制 Node.js 后端到镜像
+# 阶段 1: 构建 Node.js 后端项目
+FROM node:23 AS backend_builder
+WORKDIR /app
+
+COPY web/package.json web/yarn.lock ./
+RUN yarn install --frozen-lockfile
+
+COPY web ./
+RUN yarn build
+
+# ✅ 验证 dist 是否存在（构建日志里能看到）
+RUN ls -al /app && ls -al /app/dist
+
+# 阶段 2: 构建前端略...
+
+# 阶段 3: 运行镜像（nginx + node）
+FROM nginx:latest
+WORKDIR /app
+
 COPY --from=backend_builder /app ./
-
-# 复制构建好的前端静态文件
 COPY --from=vite_builder /app/html5/dist /usr/share/nginx/html
-
-# 复制 Nginx 配置
 COPY nginx.conf /etc/nginx/nginx.conf
 
-# 安装 Node.js 18 + Yarn（去掉重复安装的 nodejs）
+# 安装 Node 18 + Yarn（或改用 npm，见方案B）
 RUN apt-get update && apt-get install -y \
     curl jq coreutils gnupg ca-certificates unzip zip python3 python3-pip awscli \
  && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
  && apt-get install -y nodejs \
- && npm i -g yarn serve \
+ && npm i -g yarn \
  && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# 创建日志目录
-RUN mkdir -p /app/logs
-
-# 暴露端口
 EXPOSE 80
-
-# 启动 Node 后端服务和 nginx
 CMD ["sh", "-c", "nohup yarn start & nginx -g 'daemon off;'"]
