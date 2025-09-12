@@ -32,20 +32,13 @@ COPY --from=vite_builder /app/html5/dist /usr/share/nginx/html
 # 复制 Nginx 配置
 COPY nginx.conf /etc/nginx/nginx.conf
 
-# 安装依赖工具
+# 安装 Node.js 18 + Yarn（去掉重复安装的 nodejs）
 RUN apt-get update && apt-get install -y \
-    curl \
-    jq \
-    coreutils \
-    nodejs \
-    unzip \
-    zip \
-    python3 \
-    python3-pip \
-    awscli && \
-    curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt-get install -y nodejs && \
-    npm install -g serve
+    curl jq coreutils gnupg ca-certificates unzip zip python3 python3-pip awscli \
+ && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+ && apt-get install -y nodejs \
+ && npm i -g yarn serve \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 创建日志目录
 RUN mkdir -p /app/logs
