@@ -1,0 +1,171 @@
+/* home.css - 暗色主题样式 */
+
+.home-container {
+    background-color: #121212;
+    color: #f0f0f0;
+    min-height: 100vh;
+}
+
+.carousel-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dark-category-bar {
+    background: linear-gradient(to bottom, #1e1e1e, #111);
+    padding: 20px 16px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.category-item {
+    text-align: center;
+    color: #ddd;
+    border-radius: 12px;
+    padding: 12px 6px;
+    transition: transform 0.2s;
+}
+
+.category-icon {
+    background: #333;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.category-icon img {
+    width: 24px;
+    height: 24px;
+}
+
+.category-name {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #eee;
+}
+
+.game-section {
+    padding: 16px;
+}
+
+.section-title {
+    color: #fff;
+}
+
+.casino-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.dark-card {
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #f0f0f0;
+}
+
+.game-cover {
+    height: 100px;
+    object-fit: cover;
+    width: 100%;
+    cursor: pointer;
+}
+
+.game-name {
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ddd;
+}
+
+.download-section {
+    padding: 16px;
+    text-align: center;
+    color: #ddd;
+}
+
+.download-logo {
+    max-width: 220px;
+}
+
+.download-title {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.ambassador {
+    padding: 16px;
+}
+
+.ambassador-img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.dark-footer {
+    background: #000;
+    color: #888;
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+}
+
+.dark-footer-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #333;
+    z-index: 100;
+}
+
+.footer-item {
+    text-align: center;
+    color: #888;
+}
+
+.footer-item.active {
+    color: #4f9fff;
+}
+
+.ant-ribbon {
+    animation: glow-badge 2s infinite;
+}
+
+@keyframes glow-badge {
+    0% { box-shadow: 0 0 0px rgba(255, 120, 0, 0.4); }
+    50% { box-shadow: 0 0 8px rgba(255, 120, 0, 0.8); }
+    100% { box-shadow: 0 0 0px rgba(255, 120, 0, 0.4); }
+}
+
+.category-tile {
+    text-align: center;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.category-tile:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

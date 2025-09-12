@@ -1,0 +1,17 @@
+html5/node_modules
+html5/.pnp
+html5/.pnp.js
+
+html5/coverage
+
+html5/build
+
+html5/.DS_Store
+html5/.env.local
+html5/.env.development.local
+html5/.env.test.local
+html5/.env.production.local
+
+html5/npm-debug.log*
+html5/yarn-debug.log*
+html5/yarn-error.log*

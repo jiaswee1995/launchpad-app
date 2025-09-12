@@ -1,0 +1,80 @@
+.footer-menu {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #121212;
+    border-top: 1px solid #2a2a2a;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+}
+
+.menu-item {
+    flex: 1;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.menu-item.active {
+    color: #fff;
+    font-weight: 600;
+}
+
+.menu-item.active::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    z-index: -1;
+    animation: fadePop 0.3s ease;
+}
+
+.menu-item:hover {
+    color: #ccc;
+}
+
+.menu-item span {
+    margin-top: 4px;
+}
+
+/* 选中动画 */
+@keyframes fadePop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.icon-wrapper {
+    position: relative;
+    font-size: 18px;
+}
+
+.dot-badge {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    width: 8px;
+    height: 8px;
+    background-color: #ff3b30;
+    border-radius: 50%;
+}

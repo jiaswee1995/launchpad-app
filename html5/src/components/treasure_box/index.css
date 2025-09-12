@@ -1,0 +1,74 @@
+.treasure-box-container {
+    position: fixed;
+    bottom: 60px;
+    right: 16px;
+    z-index: 1000;
+    width: 52px;
+    height: 52px;
+    overflow: visible; /* ✅ 允许动画图放大显示 */
+}
+
+.box {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.box.shake {
+    animation: shake 0.8s infinite;
+}
+
+.box.opening {
+    width: 85px;
+    height: auto;
+    position: absolute;
+    bottom: 0; /* ✅ 微调位置让动画居中底部 */
+    right: -16px;
+    pointer-events: none;
+}
+
+.countdown {
+    margin-top: 2px;
+    font-size: 12px;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    padding: 1px 4px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.reward-popup {
+    position: absolute;
+    bottom: 20px;
+    left: auto;
+    right: 0;
+    transform: translateX(-20px);  /* 向左移一点，避免出框 */
+    background: #fff8dc;
+    padding: 4px 8px;
+    border: 1px solid gold;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #c97c00;
+    animation: fadeInOut 3s ease-in-out;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(4deg); }
+    50% { transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+    100% { transform: rotate(0); }
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: scale(0.9); }
+    20% { opacity: 1; transform: scale(1.05); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9); }
+}

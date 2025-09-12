@@ -1,0 +1,102 @@
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches:
+      - main   # 用于生产环境
+      - dev    # 用于开发环境
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 检出代码
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. 加载环境变量
+      - name: Load Environment Variables
+        run: |
+          if [ ! -f .version ]; then
+            echo ".version file not found!"
+            exit 1
+          fi
+          source .version
+          echo "DOCKER_USERNAME=${DOCKER_USERNAME}" >> $GITHUB_ENV
+          echo "DOCKER_PASSWORD=${DOCKER_PASSWORD}" >> $GITHUB_ENV
+          echo "DOCKER_REPO=${DOCKER_REPO}" >> $GITHUB_ENV
+          echo "DOCKER_IMAGE=${DOCKER_IMAGE}" >> $GITHUB_ENV
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}" >> $GITHUB_ENV
+          echo "TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}" >> $GITHUB_ENV
+
+      # 3. 获取提交消息
+      - name: Get commit message
+        id: get_commit
+        run: |
+          COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+          echo "COMMIT_MESSAGE=${COMMIT_MESSAGE}" >> $GITHUB_ENV
+
+      # 4. 发送 Telegram 提醒：打包即将开始
+      - name: Notify start of Docker build via Telegram
+        run: |
+          curl -s -X POST https://api.telegram.org/bot${{ env.TELEGRAM_BOT_TOKEN }}/sendMessage \
+          -d chat_id=${{ env.TELEGRAM_CHAT_ID }} \
+          -d text="🚀 GitHub Actions Workflow #${{ github.run_number }}: Docker Build Started!
+
+          Branch: ${GITHUB_REF#refs/heads/}
+          Commit: ${GITHUB_SHA}
+          Commit Message: ${COMMIT_MESSAGE}
+          Author: ${GITHUB_ACTOR}
+
+          Version: ${VERSION}
+          Image: ${DOCKER_IMAGE}
+
+          The build process has started. Please be patient as we prepare the latest version for you. Stay tuned for updates."
+
+      # 5. 登录 Docker Hub
+      - name: Log in to Docker Hub
+        run: |
+          echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+
+      # 6. 使用 Makefile 构建和推送镜像
+      - name: Build and Push Docker Image
+        run: |
+          make build-and-push VERSION=${{ env.VERSION }}
+
+      # 7. 发送 Telegram 成功通知
+      - name: Notify success via Telegram
+        if: success()  # 如果成功
+        run: |
+          curl -s -X POST https://api.telegram.org/bot${{ env.TELEGRAM_BOT_TOKEN }}/sendMessage \
+          -d chat_id=${{ env.TELEGRAM_CHAT_ID }} \
+          -d text="✅ GitHub Actions Workflow #${{ github.run_number }}: Docker Build Success!
+
+          Branch: ${GITHUB_REF#refs/heads/}
+          Commit: ${GITHUB_SHA}
+          Commit Message: ${COMMIT_MESSAGE}
+          Author: ${GITHUB_ACTOR}
+
+          Version: ${VERSION}
+          Image: ${DOCKER_IMAGE}
+
+          The Docker image has been successfully built and pushed. You can now pull the latest version for deployment."
+
+      # 8. 发送 Telegram 失败通知
+      - name: Notify failure via Telegram
+        if: failure()  # 如果失败
+        run: |
+          curl -s -X POST https://api.telegram.org/bot${{ env.TELEGRAM_BOT_TOKEN }}/sendMessage \
+          -d chat_id=${{ env.TELEGRAM_CHAT_ID }} \
+          -d text="❌ GitHub Actions Workflow #${{ github.run_number }}: Docker Build Failed!
+
+          Branch: ${GITHUB_REF#refs/heads/}
+          Commit: ${GITHUB_SHA}
+          Commit Message: ${COMMIT_MESSAGE}
+          Author: ${GITHUB_ACTOR}
+
+          Version: ${VERSION}
+          Image: ${DOCKER_IMAGE}
+
+          Unfortunately, the Docker image build or push failed. Please check the logs for details and try again."

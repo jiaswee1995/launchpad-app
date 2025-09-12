@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clear Service Workers</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 40px;
+            background: #f8f8f8;
+            text-align: center;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1>🧹 Clear Service Worker</h1>
+<p>点击下方按钮可清除当前网站的所有 Service Worker 注册记录。</p>
+<button onclick="clearSW()">清除 Service Worker</button>
+<div class="status" id="status"></div>
+
+<script>
+    async function clearSW() {
+        if (!('serviceWorker' in navigator)) {
+            document.getElementById('status').innerText = '❌ 当前浏览器不支持 Service Worker。';
+            return;
+        }
+
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        if (registrations.length === 0) {
+            document.getElementById('status').innerText = '✅ 没有找到注册的 Service Worker。';
+            return;
+        }
+
+        for (const reg of registrations) {
+            await reg.unregister();
+        }
+
+        document.getElementById('status').innerText = `✅ 已成功清除 ${registrations.length} 个 Service Worker。请刷新页面确认效果。`;
+    }
+</script>
+</body>
+</html>

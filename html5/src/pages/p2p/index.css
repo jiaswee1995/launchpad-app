@@ -1,0 +1,358 @@
+.dark-bg {
+    background-color: #121212;
+}
+
+/* 自定义 buy/sell 切换按钮 */
+.type-switch {
+    background: #1e1e1e;
+    border-radius: 20px;
+    display: flex;
+    padding: 4px;
+    width: 200px;
+}
+
+.type-switch button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    padding: 8px 0;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.type-switch button.active {
+    background: #4caf50;
+    color: white;
+}
+
+.type-switch button:nth-child(2).active {
+    background: #e53935;
+}
+
+/* 尾部分割与提示 */
+.end-tip-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 0 20px;
+}
+
+.end-tip-line {
+    height: 1px;
+    flex: 1 1 auto;
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.25), rgba(255,255,255,0.06));
+    border-radius: 999px;
+    filter: blur(0.2px);
+}
+
+.end-tip-pill {
+    display: inline-flex;
+    align-items: center;
+    color: #cfcfcf;
+    background: radial-gradient(120% 150% at 50% 0%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    box-shadow:
+            0 1px 0 rgba(255,255,255,0.05) inset,
+            0 4px 16px rgba(0,0,0,0.35),
+            0 0 0 6px rgba(255,255,255,0.02) inset;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: endTipFloat 2.6s ease-in-out infinite;
+    will-change: transform, box-shadow;
+}
+
+@keyframes endTipFloat {
+    0%   { transform: translateY(0); box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 4px 16px rgba(0,0,0,0.35), 0 0 0 6px rgba(255,255,255,0.02) inset; }
+    50%  { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 6px 20px rgba(0,0,0,0.38), 0 0 0 6px rgba(255,255,255,0.025) inset; }
+    100% { transform: translateY(0); }
+}
+
+/* 深色背景下的小亮边效果（可选） */
+.dark-bg .end-tip-pill {
+    border-color: rgba(255,255,255,0.14);
+}
+
+/* 暗色背景弹窗整体 */
+.p2p-exit-root .ant-modal-content {
+    background: #121212;
+    color: #e8e8e8;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+}
+.p2p-exit-root .ant-modal-confirm-title {
+    color: #fff;
+    font-weight: 700;
+}
+.p2p-exit-root .ant-modal-confirm-content {
+    color: #bdbdbd;
+    margin-top: 6px;
+}
+.p2p-exit-icon {
+    font-size: 18px;
+    color: #ffcc33;
+}
+
+/* 列表提示 */
+.p2p-exit-desc ul {
+    margin-top: 8px;
+    padding-left: 18px;
+    color: #999;
+    font-size: 13px;
+}
+.p2p-exit-desc li {
+    margin: 2px 0;
+}
+
+/* 按钮样式 */
+.p2p-exit-root .ant-btn {
+    border-radius: 999px !important;
+    padding: 6px 16px;
+    font-weight: 600;
+}
+.p2p-exit-cancel {
+    background: #1f1f1f !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+}
+.p2p-exit-ok {
+    background: linear-gradient(180deg, #f05757, #e53935) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 6px 16px rgba(229,57,53,0.4);
+}
+
+/* 下拉刷新容器：自带滚动区域 */
+.ptr-container{
+    position: relative;          /* 新增 */
+    height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* 顶部指示条 */
+.ptr-indicator{
+    position: absolute;          /* 新增：绝对定位，不占高度 */
+    top: 0; left: 0; right: 0;
+    height: 70px;                /* 与阈值一致 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cfcfcf;
+    font-size: 12px;
+    will-change: transform;
+    pointer-events: none;        /* 防止阻挡点击 */
+}
+
+.ptr-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+.ptr-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* 内容包裹，用于整体下移动画 */
+.page-inner {
+    transition: transform 160ms ease-out;
+}
+
+/* 其余已有样式（头像、徽章、购买弹窗、没有更多了）如果之前已加，可沿用 */
+.merchant-avatar{ box-shadow:0 0 0 2px rgba(255,255,255,0.06),0 4px 12px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); }
+.honor-badge{ display:inline-flex;align-items:center;font-size:12px;color:#eaffea;background:linear-gradient(180deg,#31c27c,#26a766);border:1px solid rgba(255,255,255,.12);padding:2px 8px;border-radius:999px;box-shadow:0 4px 12px rgba(38,167,102,.35); }
+.p2p-buy-modal .ant-modal-content{ background:#121212;color:#e8e8e8;border:1px solid rgba(255,255,255,0.10);border-radius:16px;box-shadow:0 18px 52px rgba(0,0,0,.55); }
+.p2p-num-input input{ background:#1b1b1b;color:#fff;border-color:#333 }
+.quick-chips{ display:flex;gap:8px;margin-top:10px }
+.quick-chips button{ background:#1f1f1f;border:1px solid #333;color:#e8e8e8;padding:6px 10px;border-radius:10px;cursor:pointer }
+.kv-row{ display:flex;justify-content:space-between;color:#bdbdbd;margin-top:10px }
+.warn{ margin-top:10px;color:#ffb74d;background:rgba(255,183,77,.1);border:1px solid rgba(255,183,77,.28);border-radius:10px;padding:8px 10px;font-size:12px }
+.pay-seg .ant-segmented-group{ background:#1b1b1b;border:1px solid #2a2a2a;border-radius:12px }
+.summary{ display:grid;grid-template-columns:1fr 1fr;gap:8px 12px }
+.end-tip-wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 20px}
+.end-tip-line{height:1px;flex:1 1 auto;background:linear-gradient(90deg,rgba(255,255,255,0.06),rgba(255,255,255,0.25),rgba(255,255,255,0.06));border-radius:999px;filter:blur(.2px)}
+.end-tip-pill{display:inline-flex;align-items:center;color:#cfcfcf;background:radial-gradient(120% 150% at 50% 0%,rgba(255,255,255,.08) 0,rgba(255,255,255,.03) 60%,rgba(255,255,255,.02) 100%);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:.2px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 4px 16px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.02) inset;backdrop-filter:blur(6px)}
+
+/* 顶部整体：吸顶 + 阴影 + 透气留白 */
+.p2p-header{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px 8px;
+    background: rgba(10,10,10,0.65);
+    backdrop-filter: blur(6px);
+}
+
+/* 左侧法币下拉：黑色磨砂胶囊 */
+.fiat-select .ant-select-selector{
+    background: rgba(28,28,28,0.92) !important;
+    border-radius: 16px !important;
+    border: 1px solid #2d2d2d !important;
+    padding: 6px 12px !important;
+    height: 40px !important;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    color: #f5f5f5 !important;
+}
+
+.fiat-select .ant-select-selection-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+/* 下拉弹层：深色、紧凑行高 */
+.fiat-select-dropdown .ant-select-item{
+    background: #111 !important;
+}
+.fiat-select-dropdown .ant-select-item-option{
+    padding: 8px 12px;
+}
+.fiat-select-dropdown .ant-select-item-option-active{
+    background: #1a1a1a !important;
+}
+.fiat-select-dropdown .ant-select-item-option-selected{
+    background: #0f0f0f !important;
+}
+.fiat-select-dropdown .ant-select-item-option-content{
+    display: flex;
+    align-items: center;
+}
+
+/* 选项内部 */
+.fiat-opt{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.fiat-flag{
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+.fiat-symbol{
+    font-weight: 700;
+    opacity: .95;
+}
+.fiat-code{
+    color: #bdbdbd;
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+/* 中间类型胶囊条（统一风格） */
+.type-switch-wrap{
+    display: flex;
+    justify-content: center;
+}
+.type-switch-inner{
+    background: #171717;
+    border: 1px solid #2a2a2a;
+    border-radius: 22px;
+    padding: 4px;
+    display: inline-flex;
+    gap: 4px;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.04), 0 6px 16px rgba(0,0,0,0.35);
+}
+.type-btn{
+    min-width: 88px;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 18px;
+    color: #bfbfbf;
+    background: transparent;
+    font-weight: 600;
+    transition: all .18s ease;
+}
+.type-btn.active{
+    color: #0f0f0f;
+    background: linear-gradient(180deg, #63e26a 0%, #34c759 100%);
+    box-shadow: 0 2px 8px rgba(52,199,89,.35);
+}
+.type-btn:disabled{
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* 右侧退出按钮：悬浮圆形 */
+.exit-btn{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #202020;
+    border: 1px solid #2a2a2a;
+    display: grid;
+    place-items: center;
+    color: #e8e8e8;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+}
+.exit-btn:hover{ transform: translateY(-1px); background: #252525; }
+
+/* 列表空态卡片细节统一（圆角/边框） */
+.dark-bg .ant-empty{ color: #9a9a9a; }
+.dark-bg .ant-card{
+    border-radius: 16px;
+    border: 1px solid #2b2b2b;
+}
+
+/* —— 你原有的下拉刷新容器建议保留原样式 —— */
+/* 如果还没写，可以添加基础样式： */
+.ptr-container{ height: 100vh; overflow: auto; }
+.ptr-indicator{
+    display: flex; align-items: center; justify-content: center;
+    color: #bdbdbd; font-size: 13px;
+}
+.ptr-loading, .ptr-tip{ display: inline-flex; align-items: center; gap: 6px; }
+.end-tip-wrap{ display: flex; align-items: center; gap: 10px; }
+.end-tip-line{ flex: 1; height: 1px; background: #2a2a2a; }
+.end-tip-pill{
+    padding: 6px 10px; border-radius: 999px; background: #171717; color: #cfcfcf;
+    border: 1px solid #2b2b2b; display: inline-flex; align-items: center;
+}
+
+/* 购买弹窗细节（按你现有结构可选） */
+.p2p-buy-modal .quick-chips{ display: flex; gap: 8px; margin-top: 8px; }
+.p2p-buy-modal .quick-chips button{
+    background:#1f1f1f; color:#eaeaea; border:1px solid #2b2b2b; border-radius:10px;
+    height:32px; padding:0 12px; cursor:pointer;
+}
+.p2p-buy-modal .quick-chips button:hover{ background:#232323; }
+.p2p-buy-modal .kv-row{
+    margin-top:10px; display:flex; align-items:center; justify-content:space-between;
+    color:#c8c8c8; font-size:13px;
+}
+.p2p-buy-modal .warn{
+    margin-top:10px; color:#f8d26a; background:#2a210c; border:1px solid #3a2c0a;
+    border-radius:8px; padding:8px 10px; font-size:12px;
+}

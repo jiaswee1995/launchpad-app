@@ -1,0 +1,57 @@
+/* src/pages/NoticeDetail/index.css */
+.notice-detail {
+    padding: 20px;
+    background-color: #0b0c10;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.notice-detail h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.notice-date {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.detail-cover {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.notice-full {
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.back-btn {
+    background: #222;
+    border: none;
+    color: #ccc;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.back-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 16px;
+    padding: 4px 0;
+    user-select: none;
+}
+
+.back-icon {
+    font-size: 18px;
+    line-height: 1;
+}

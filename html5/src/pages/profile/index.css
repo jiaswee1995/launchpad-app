@@ -1,0 +1,163 @@
+.profile-container {
+    background-color: #101010;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'PingFang SC', sans-serif;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-right: 16px;
+    border: 2px solid #00f0ff;
+    animation: pulse-glow 2s infinite;
+}
+
+/* 动画关键帧 */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 213, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 7px rgba(0, 255, 213, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 213, 0);
+    }
+}
+
+.username-section {
+    flex: 1;
+}
+
+.username {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.badge {
+    background: linear-gradient(135deg, #00f0ff, #0fffc2);
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.stat-block .stat-number {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stat-block .stat-label {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.card-section {
+    background: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.card-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #2a2a2a;
+    cursor: pointer;
+}
+
+.card-item:last-child {
+    border-bottom: none;
+}
+
+.card-icon {
+    font-size: 18px;
+    margin-right: 16px;
+    color: #00f0ff;
+}
+
+.card-text {
+    flex: 1;
+    font-size: 15px;
+}
+
+.logout-wrapper {
+    padding: 0 16px;
+}
+
+.logout-btn {
+    width: 100%;
+    background-color: #e53935;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #2a2a2a;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.contact-icon {
+    font-size: 24px;
+}
+
+.contact-text {
+    font-size: 16px;
+}
+
+.profile-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e53935;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.logout-icon {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
